@@ -1,0 +1,16 @@
+# Tor Manager Design
+
+## Interface
+```python
+class TorManager:
+    def ensure_installed(self) -> bool: ...
+    def ensure_running(self) -> bool: ...
+    def verify_connectivity(self) -> bool: ...
+    def shutdown(self) -> None: ...
+    def check_circuit(self) -> bool: ...
+```
+
+## Strategy
+- **Detection**: Check `tor` process existence and service status.
+- **Startup**: Trigger systemd/service start commands.
+- **Health**: Monitor ControlPort for circuit readiness.

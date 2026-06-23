@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nmap-unleashed"
+version = "0.1.0"
+description = "A powerful multi-process Nmap wrapper with a CLI dashboard."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Gemini CLI", email = "gemini-cli@example.com" }
+]
+dependencies = [
+    "rich",
+    "textual",
+    "click",
+    "pydantic",
+    "pydantic-settings",
+    "pyyaml",
+    "psutil",
+    "lxml",
+    "jinja2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "black",
+    "mypy",
+    "bandit",
+    "pip-audit",
+    "types-PyYAML",
+    "types-psutil",
+]
+
+[project.scripts]
+nu = "nmap_unleashed.cli:main"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

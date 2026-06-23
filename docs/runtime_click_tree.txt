@@ -1,0 +1,18 @@
+type(cli): <class 'click.core.Group'>
+cli.name: nu
+cli.commands.keys(): ['scan', 'merge', 'preset']
+
+Command: scan
+  repr: <Command scan>
+  params: [<Argument targets>, <Option threads>, <Option kill_threshold>, <Option net_warning>, <Option tor>, <Option preset>, <Option dashboard>]
+  callback: <function scan at 0x7f5825841f80>
+
+Command: merge
+  repr: <Command merge>
+  params: [<Argument files>, <Option output>]
+  callback: <function merge at 0x7f5825841bc0>
+
+Command: preset
+  repr: <Group preset>
+  params: []
+  callback: <function preset at 0x7f5825841a80>

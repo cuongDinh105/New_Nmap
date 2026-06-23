@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Merged Nmap Report</title>
+</head>
+<body>
+    <h1>Merged Nmap Report</h1>
+    <p>Created at: {{ scan.created_at }}</p>
+    <table>
+        <tr>
+            <th>IP</th>
+            <th>Last Seen</th>
+            <th>Ports</th>
+        </tr>
+        {% for ip, host in scan.hosts.items() %}
+        <tr>
+            <td>{{ ip }}</td>
+            <td>{{ host.last_seen }}</td>
+            <td>{{ host.ports | length }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
